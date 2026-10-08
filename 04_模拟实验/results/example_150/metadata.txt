@@ -1,0 +1,19 @@
+List of 8
+ $ config            :List of 9
+  ..$ n_obs     : int 500
+  ..$ m_imp     : int 20
+  ..$ n_rep     : num 150
+  ..$ beta_x    : num 0.5
+  ..$ imp_meth  : chr "norm"
+  ..$ maxit     : int 5
+  ..$ n_cores   : num 2
+  ..$ seed      : int 2026
+  ..$ mechanisms: chr [1:3] "MAR_Y" "MAR_A" "MNAR_X"
+ $ started_at        : POSIXct[1:1], format: "2026-10-05 12:13:41"
+ $ finished_at       : POSIXct[1:1], format: "2026-10-05 12:14:23"
+ $ rng               : chr [1:3] "L'Ecuyer-CMRG" "Inversion" "Rejection"
+ $ R_version         : chr "R version 4.4.2 (2024-10-31)"
+ $ mice_version      : chr "3.19.0"
+ $ source_md5        : Named chr [1:6] "bdfedbb9a6dae27d82be262888d14852" "f5f2274d8f905c5a52b46cfccd37c131" "5895e9bd871d1541ad04fdc6760d8044" "4f87c26fd7728932e70f19cccf457883" ...
+  ..- attr(*, "names")= chr [1:6] "sim_mi_vs_single.R" "02_缺失机制/data_generation.R" "03_MICE插补/imputation.R" "04_Rubin合并/inference.R" ...
+ $ logged_event_count: int 0
