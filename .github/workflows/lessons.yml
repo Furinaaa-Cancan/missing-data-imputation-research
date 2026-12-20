@@ -1,0 +1,59 @@
+name: R lessons
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lessons:
+    name: Six lessons and simulation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: any::mice
+
+      - name: Record R and mice versions
+        run: Rscript --vanilla -e 'print(R.version.string); print(packageVersion("mice"))'
+
+      - name: 00 · Prediction and inference targets
+        run: Rscript --vanilla 00_research_questions/targets.R
+
+      - name: 01 · Missingness mechanisms
+        run: Rscript --vanilla 01_foundations/mechanisms.R
+
+      - name: 02 · Holdout prediction
+        run: Rscript --vanilla 02_prediction/holdout.R
+
+      - name: 03 · Rubin pooling
+        run: Rscript --vanilla 03_inference/pooling.R
+
+      - name: 04 · Check the published simulation
+        run: Rscript --vanilla 04_simulations/check_results.R
+
+      - name: 05 · Verify paired coverage differences
+        run: Rscript --vanilla 05_references/check_claim.R
+
+      - name: Test imputation, inference and output safeguards
+        run: Rscript --vanilla 04_simulations/tests/smoke_test.R
+
+      - name: Reproduce all three scenarios and validate the new results
+        run: |
+          Rscript --vanilla sim_mi_vs_single.R --reps=150 --cores=2 --output=04_simulations/results/run_150
+          Rscript --vanilla 04_simulations/check_results.R 04_simulations/results/run_150
