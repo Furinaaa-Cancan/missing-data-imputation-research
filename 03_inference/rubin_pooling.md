@@ -1,6 +1,6 @@
 # Rubin 合并：同时合并估计与不确定性
 
-对第 `j` 套插补数据，令目标系数估计为 `Q_j`，其完整数据分析方差为 `U_j`。[推断代码](../04_模拟实验/code/inference.R) 在每套数据中拟合同一个回归模型，再通过 `mice::pool()` 合并。合并对象是分析结果，不是先把数据压成一套再分析。
+对第 `j` 套插补数据，令目标系数估计为 `Q_j`，其完整数据分析方差为 `U_j`。[推断代码](../04_simulations/code/inference.R) 在每套数据中拟合同一个回归模型，再通过 `mice::pool()` 合并。合并对象是分析结果，不是先把数据压成一套再分析。
 
 ## 总方差的来源
 
@@ -39,4 +39,4 @@ $$
 
 参考：[MICE 合并规则与自由度说明](https://amices.org/mice/reference/pool.html)。
 
-[返回项目入口](../README.md) · [上一模块：MICE 插补](MICE插补.md) · [下一模块：模拟实验](../04_模拟实验/README.md)
+[返回项目入口](../README.md) · [上一模块：MICE 插补](mice.md) · [下一模块：模拟实验](../04_simulations/README.md)

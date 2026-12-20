@@ -1,5 +1,29 @@
 # 02 · 机器学习预测：何时需要显式插补？
 
+[课程首页](../README.md) · [上一课](../01_foundations/README.md) · [下一课](../03_inference/README.md) · [查看完整代码](holdout.R)
+
+## 动手做 · 把插补规则带到测试集
+
+在仓库根目录运行
+
+```sh
+Rscript 02_prediction/holdout.R
+```
+
+本练习使用独立的教学场景，让缺失概率依赖已观测的 `z`。前 700 行训练，后 300 行测试。先从训练集计算一个中位数，再把它用于两边。测试集标签直到打分时才读取，辅助变量 `a` 未参与预测。
+
+| 输入 | 测试集 RMSE |
+| --- | ---: |
+| 只用 `z` | 1.0823 |
+| 加入中位数补齐的 `x` | 1.0373 |
+| 再加入缺失指示变量 | 1.0381 |
+
+在这次划分下，加入补齐的特征降低了误差。后两行只差 0.0008，单次划分不足以决定是否保留缺失指示变量。本例使用基础 R 的线性回归，不涉及 TabPFN。
+
+**练习**　将训练集的 `median` 换成 `mean`，保持种子、划分和其他步骤不变，再比较三行结果。可对照 [scikit-learn 的数据泄漏说明](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage)理解为什么预处理也要在训练集内拟合。
+
+---
+
 ## 决策对象是整个预测流程
 
 先确定预测对象、部署人群、时间点，以及当时能获得的特征。监督预测的目标是在这些信息下尽量准确地预测新个体的结局。缺失处理是这个流程的一部分，其评价应落在独立数据上的最终预测表现。
@@ -14,7 +38,7 @@ f*(X_obs, M) = E[Y | X_obs, M]
 
 ## 原生支持缺失时，外部插补可以省略
 
-TabPFN 官方说明支持缺失值；scikit-learn 也列出若干支持 NaN 的分类器和回归器，例如直方图梯度提升模型。实际支持范围还要核对选用的实现、版本及整个流水线：最终模型支持缺失，不代表前面的特征变换也支持。[TabPFN 官方 FAQ](https://github.com/PriorLabs/TabPFN#performance--limitations)、[scikit-learn 的 NaN 支持列表](https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values)
+TabPFN 官方说明支持缺失值；scikit-learn 也列出若干支持 NaN 的分类器和回归器，例如直方图梯度提升模型。实际支持范围还要核对选用的实现、版本及整个流水线：最终模型支持缺失，不代表前面的特征变换也支持。[TabPFN 官方 FAQ](https://github.com/PriorLabs/TabPFN)、[scikit-learn 的 NaN 支持列表](https://scikit-learn.org/stable/modules/impute.html)
 
 对这类模型，先建立直接输入缺失特征的预测基线是合理候选。缺失状态可能与结局有关，例如某项测量是否被安排本身反映采集流程。保留这个信号可以帮助预测；它不自动构成关于因果效应的证据。
 
@@ -66,4 +90,4 @@ Le Morvan 等的渐近理论表明，在其条件下，强预测器并不总需�
 
 能确定的是：**机器学习预测需要可部署、可验证的缺失处理方案；是否显式插补取决于候选模型和目标数据。** TabPFN 提供了不单独插补即可预测的实例。具体数据上“直接 TabPFN”和“插补后预测”谁更好，需要按同一任务、相同划分与相同信息预算比较，本轮尚未进行该实验。
 
-[返回前置调研](../00_研究问题/README.md) · [统计学分析](../03_统计学推断/README.md) · [来源与证据](../05_文献资料/README.md)
+[返回前置调研](../00_research_questions/README.md) · [统计学分析](../03_inference/README.md) · [来源与证据](../05_references/README.md)

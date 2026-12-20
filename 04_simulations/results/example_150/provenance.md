@@ -6,16 +6,16 @@
 
 [source_snapshot.zip](source_snapshot.zip) 包含此次目录整理之前、与该次运行元数据校验值一致的六个源码文件。压缩包内保留当时的相对路径，便于对照 `metadata.rds` 中的 `source_md5`。
 
-该快照用于追溯历史运行。当前实验入口使用 `04_模拟实验/code/` 中的代码。
+该快照用于追溯历史运行。当前实验入口使用 `04_simulations/code/` 中的代码。
 
 | 运行当时的路径 | 当前实验文件 |
 |---|---|
 | `sim_mi_vs_single.R` | 项目根目录的同名入口；定位和默认输出路径已更新 |
-| `02_缺失机制/data_generation.R` | `04_模拟实验/code/data_generation.R` |
-| `03_MICE插补/imputation.R` | `04_模拟实验/code/imputation.R` |
-| `04_Rubin合并/inference.R` | `04_模拟实验/code/inference.R` |
-| `05_模拟实验/config.R` | `04_模拟实验/code/config.R` |
-| `05_模拟实验/simulation.R` | `04_模拟实验/code/simulation.R`；新运行的源码记录路径已更新 |
+| `02_缺失机制/data_generation.R` | `04_simulations/code/data_generation.R` |
+| `03_MICE插补/imputation.R` | `04_simulations/code/imputation.R` |
+| `04_Rubin合并/inference.R` | `04_simulations/code/inference.R` |
+| `05_模拟实验/config.R` | `04_simulations/code/config.R` |
+| `05_模拟实验/simulation.R` | `04_simulations/code/simulation.R`；新运行的源码记录路径已更新 |
 
 ## 如何解释旧元数据
 

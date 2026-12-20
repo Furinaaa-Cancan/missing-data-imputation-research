@@ -4,7 +4,7 @@
 
 ## 当前模拟的三个场景
 
-[数据生成代码](../04_模拟实验/code/data_generation.R) 先生成 `Z`，再令 `X=0.5Z+误差`、`Y=0.5X+0.5Z+误差`，并生成 `A=0.5X+0.5Y+误差`。随后按下表中的逻辑式，以 `plogis(逻辑式)` 的概率把 `X` 设为缺失。
+[数据生成代码](../04_simulations/code/data_generation.R) 先生成 `Z`，再令 `X=0.5Z+误差`、`Y=0.5X+0.5Z+误差`，并生成 `A=0.5X+0.5Y+误差`。随后按下表中的逻辑式，以 `plogis(逻辑式)` 的概率把 `X` 设为缺失。
 
 | 场景 | 缺失概率的逻辑式 | 解释 |
 |---|---|---|
@@ -24,4 +24,4 @@
 
 参考：[缺失机制的定义与讨论](https://stefvanbuuren.name/fimd/sec-MCAR.html)。
 
-[返回项目入口](../README.md) · [上一模块：插补本质](插补本质.md) · [下一模块：MICE 插补](../03_统计学推断/MICE插补.md)
+[返回项目入口](../README.md) · [上一模块：插补本质](imputation.md) · [下一模块：MICE 插补](../03_inference/mice.md)

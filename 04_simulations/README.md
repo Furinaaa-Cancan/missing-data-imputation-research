@@ -1,5 +1,23 @@
 # 04 · 模拟实验：让真值可见，再检查方法
 
+[课程首页](../README.md) · [上一课](../03_inference/README.md) · [下一课](../05_references/README.md) · [查看完整代码](check_results.R)
+
+## 动手做 · 从置信区间重建覆盖率
+
+在仓库根目录运行
+
+```sh
+Rscript 04_simulations/check_results.R
+```
+
+先不运行大规模模拟。脚本从[逐次记录](results/example_150/replications.csv)找出同一场景、同一方法的 150 行，判断 `lo <= 0.5 & hi >= 0.5`。这些逻辑值的平均数就是区间覆盖率。随后核对 21 组的系数、偏倚、标准误、覆盖率及模拟误差等字段。
+
+在 `MAR_Y` 中，`single` 的 `se_ratio` 约为 **0.657**，`mi` 约为 **1.007**。这个比值的分子是平均报告标准误，分母是系数在重复抽样中的经验标准差。比值接近 1 仍需结合偏倚和覆盖率判断。
+
+**练习**　把脚本最后一行筛选的 `MAR_Y` 换成 `MAR_A`，比较 `mi` 和 `mi_aux`。哪一个模型使用了决定缺失概率的变量？
+
+---
+
 模拟的优势是知道生成真值。这里每次先生成完整数据，再按指定机制遮蔽 `X`，随后让不同方法分析同一份数据，检查对 `beta_x=0.5` 的推断。重复整个过程，才能区分一次抽样的偶然结果与方法的长期表现。
 
 ## 参数与运行入口
@@ -10,7 +28,7 @@
 
 ```sh
 Rscript sim_mi_vs_single.R --help
-Rscript sim_mi_vs_single.R --reps=20 --cores=1 --output=04_模拟实验/results/quick_check
+Rscript sim_mi_vs_single.R --reps=20 --cores=1 --output=04_simulations/results/quick_check
 Rscript sim_mi_vs_single.R
 ```
 
@@ -36,4 +54,4 @@ Rscript sim_mi_vs_single.R
 
 已完成的 [150 次重复样例及解读](results/example_150/README.md) 包含三场景、七种方法的汇总表，以及 3,150 行可复核的逐次结果。它适合展示明显差异；正式研究可增加重复次数，并同时检查覆盖率的蒙特卡洛误差。
 
-[返回项目入口](../README.md) · [上一模块：Rubin 合并](../03_统计学推断/Rubin合并.md) · [下一模块：诊断与敏感性](../03_统计学推断/诊断与敏感性.md)
+[返回项目入口](../README.md) · [上一模块：Rubin 合并](../03_inference/rubin_pooling.md) · [下一模块：诊断与敏感性](../03_inference/diagnostics.md)

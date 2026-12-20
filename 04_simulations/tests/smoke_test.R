@@ -2,8 +2,8 @@
 file_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
 script_path <- gsub("~+~", " ", sub("^--file=", "", file_arg), fixed = TRUE)
 project_dir <- dirname(dirname(dirname(normalizePath(script_path, mustWork = TRUE))))
-for (path in c("04_模拟实验/code/config.R", "04_模拟实验/code/data_generation.R",
-               "04_模拟实验/code/imputation.R", "04_模拟实验/code/inference.R", "04_模拟实验/code/simulation.R")) {
+for (path in c("04_simulations/code/config.R", "04_simulations/code/data_generation.R",
+               "04_simulations/code/imputation.R", "04_simulations/code/inference.R", "04_simulations/code/simulation.R")) {
   source(file.path(project_dir, path), encoding = "UTF-8")
 }
 if (!requireNamespace("mice", quietly = TRUE)) stop("测试需要 mice。")

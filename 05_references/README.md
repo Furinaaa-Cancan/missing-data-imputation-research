@@ -1,13 +1,37 @@
 # 05 · 文献资料与证据边界
 
+[课程首页](../README.md) · [上一课](../04_simulations/README.md) · [查看完整代码](check_claim.R)
+
+## 动手做 · 复核一句结论
+
+在仓库根目录运行
+
+```sh
+Rscript 05_references/check_claim.R
+```
+
+待核对的句子是“在这份 `MAR_Y` 样例中，多重插补的区间覆盖率比单次插补高 16 个百分点”。先按 `scenario` 和 `replicate` 配对，再把每次的两个命中指示值相减。这样保留了两种方法在同一份数据上的相关性。
+
+| 场景 | 多重插补命中 | 单次插补命中 | 覆盖率差（百分点） | 配对 MCSE（百分点） |
+| --- | ---: | ---: | ---: | ---: |
+| MAR_Y | 143/150 | 119/150 | 16.00 | 3.15 |
+| MAR_A | 130/150 | 108/150 | 14.67 | 3.19 |
+| MNAR_X | 140/150 | 115/150 | 16.67 | 3.20 |
+
+MCSE 来自配对差值的样本标准差除以重复次数的平方根，再换算为百分点。它描述有限次模拟造成的随机波动。这些数值只对应[本仓库的生成过程](../04_simulations/code/data_generation.R)，不能代替文献中的其他实验。
+
+**练习**　把脚本中的 `hit("single")` 改为 `hit("cca")`，同步更新输出标签。检查方向是否在三个场景都一致，并找出下面哪篇论文讨论完整病例分析。
+
+---
+
 调研日期：2026-10-07。本页列出实际使用的一手资料及其支持的范围。动态软件文档按访问时的说明解释；本轮未安装、运行或评测 TabPFN。
 
 ## 官方软件资料
 
 | 来源 | 实际核对内容 | 可支持的结论 |
 |---|---|---|
-| [TabPFN 官方仓库 README](https://github.com/PriorLabs/TabPFN#performance--limitations) | FAQ 明确回答支持 missing values | 官方支持原生缺失预测；不要求用户先独立补全全部特征 |
-| [Prior Labs 的 TabPFN 产品说明](https://priorlabs.ai/tabpfn-2) | 自动管理缺失及混合特征的使用说明 | 低预处理预测是其产品能力；不是任意缺失条件下的准确性定理 |
+| [TabPFN 官方仓库 README](https://github.com/PriorLabs/TabPFN) | FAQ 明确回答支持 missing values | 官方支持原生缺失预测；不要求用户先独立补全全部特征 |
+| [Prior Labs 的 TabPFN 产品说明](https://docs.priorlabs.ai/improving-performance) | 自动管理缺失及混合特征的使用说明 | 低预处理预测是其产品能力；不是任意缺失条件下的准确性定理 |
 | [scikit-learn 插补与 NaN 支持列表](https://scikit-learn.org/stable/modules/impute.html) | 插补器、缺失标记、支持 NaN 的估计器 | 显式插补与原生缺失模型是不同候选途径 |
 | [scikit-learn 数据泄漏说明](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage) | 训练数据拟合预处理、验证应用规则、Pipeline | 常规归纳式验证不能先用全部数据学习插补参数 |
 | [lavaan 估计与缺失值说明](https://lavaan.ugent.be/tutorial/est.html#missing-values) | MCAR/MAR 下的 full-information ML 与标准误 | 统计推断也存在不先显式补齐表格的分析途径 |
@@ -36,7 +60,7 @@
 
 ### Madley-Dowd 等，2019
 
-[The proportion of missing data should not be used to guide decisions on multiple imputation](https://research-information.bris.ac.uk/ws/files/189626469/Madley_Dowd_et_al_2019_J_Clin_Epi_Proportion_of_missing_data.pdf)，Journal of Clinical Epidemiology 110:63–73。
+[The proportion of missing data should not be used to guide decisions on multiple imputation](https://pubmed.ncbi.nlm.nih.gov/30878639/)，Journal of Clinical Epidemiology 110:63–73。
 
 核对原始论文的摘要、研究设定与结论段。其模拟比较缺失比例、缺失信息及辅助变量，不支持仅依缺失比例决策；相关有利结果依赖 MAR 等设定。FMI 可帮助判断信息损失及效率，但本报告没有提出一个新的 FMI 阈值。
 
@@ -58,6 +82,6 @@
 
 **基于这些证据的实践推导：** 先按目标与部署信息选择可行候选，再用相应的预测或推断标准比较；不要将当前统计模拟的区间问题推广为所有预测模型必须 MI。
 
-**需要具体数据才能回答：** TabPFN 原生预测与某种外部插补组合谁更好、哪个缺失机制合理、是否能安全删除某变量、MI 能提升多少精度。本轮没有这些数据层面的结论，也没有新增机器学习基准实验。
+**需要具体数据才能回答：** TabPFN 原生预测与某种外部插补组合谁更好、哪个缺失机制合理、是否能安全删除某变量、MI 能提升多少精度。第 02 课的线性回归演示没有比较 TabPFN。
 
-[返回前置调研](../00_研究问题/README.md) · [预测分支](../02_机器学习预测/README.md) · [统计分支](../03_统计学推断/README.md)
+[返回前置调研](../00_research_questions/README.md) · [预测分支](../02_prediction/README.md) · [统计分支](../03_inference/README.md)

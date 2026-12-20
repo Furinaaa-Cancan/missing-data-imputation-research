@@ -5,20 +5,20 @@ if (length(file_arg) != 1L) stop("请用 Rscript 运行此入口。")
 # Rscript 在 --file 参数中将路径空格编码成 ~+~。
 script_path <- gsub("~+~", " ", sub("^--file=", "", file_arg), fixed = TRUE)
 project_dir <- dirname(normalizePath(script_path, mustWork = TRUE))
-module_paths <- c("04_模拟实验/code/config.R", "04_模拟实验/code/data_generation.R",
-                  "04_模拟实验/code/imputation.R", "04_模拟实验/code/inference.R", "04_模拟实验/code/simulation.R")
+module_paths <- c("04_simulations/code/config.R", "04_simulations/code/data_generation.R",
+                  "04_simulations/code/imputation.R", "04_simulations/code/inference.R", "04_simulations/code/simulation.R")
 for (path in module_paths) source(file.path(project_dir, path), encoding = "UTF-8")
 
 args <- commandArgs(trailingOnly = TRUE)
 if (identical(args, "--help")) {
   cat("用法：Rscript sim_mi_vs_single.R [--reps=次数] [--cores=核数] [--output=新目录]\n",
-      "默认：每场景 2000 次重复，500 个样本，20 套插补，2 核；其余参数见 04_模拟实验/code/config.R。\n",
-      "示例：Rscript sim_mi_vs_single.R --reps=150 --cores=2 --output=04_模拟实验/results/my_run_150\n",
+      "默认：每场景 2000 次重复，500 个样本，20 套插补，2 核；其余参数见 04_simulations/code/config.R。\n",
+      "示例：Rscript sim_mi_vs_single.R --reps=150 --cores=2 --output=04_simulations/results/my_run_150\n",
       "相对输出路径以项目根目录为基准；已有输出目录不会被覆盖。\n", sep = "")
   quit(status = 0)
 }
 config <- default_config()
-output_dir <- file.path(project_dir, "04_模拟实验", "results", paste0("run_", format(Sys.time(), "%Y%m%d_%H%M%S", tz = "Asia/Shanghai")))
+output_dir <- file.path(project_dir, "04_simulations", "results", paste0("run_", format(Sys.time(), "%Y%m%d_%H%M%S", tz = "Asia/Shanghai")))
 seen <- character()
 for (arg in args) {
   if (!grepl("^--(reps|cores|output)=.+$", arg)) stop("未知参数：", arg, "；请查看 --help。")

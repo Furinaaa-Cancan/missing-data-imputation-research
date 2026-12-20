@@ -1,3 +1,10 @@
 # macOS filesystem metadata
 .DS_Store
 ._*
+
+# Local R sessions and generated runs
+.Rhistory
+.RData
+.Rproj.user/
+04_simulations/results/*/
+!04_simulations/results/example_150/

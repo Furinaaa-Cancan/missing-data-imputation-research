@@ -22,4 +22,4 @@
 
 参考：[插补诊断](https://stefvanbuuren.name/fimd/sec-diagnostics.html)、[敏感性分析](https://stefvanbuuren.name/fimd/sec-sensitivity.html)。
 
-[返回项目入口](../README.md) · [上一模块：模拟实验](../04_模拟实验/README.md) · [回到概念起点](../01_共同基础/插补本质.md)
+[返回项目入口](../README.md) · [上一模块：模拟实验](../04_simulations/README.md) · [回到概念起点](../01_foundations/imputation.md)

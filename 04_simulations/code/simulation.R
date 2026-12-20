@@ -97,8 +97,8 @@ write_results <- function(result, config, output_dir, project_dir, started_at) {
     write.csv(result$events, file.path(output_dir, "imputation_events.csv"), row.names = FALSE)
     warning("mice 记录了插补事件，请检查 imputation_events.csv。", call. = FALSE)
   }
-  source_paths <- c("sim_mi_vs_single.R", "04_模拟实验/code/data_generation.R", "04_模拟实验/code/imputation.R",
-                    "04_模拟实验/code/inference.R", "04_模拟实验/code/config.R", "04_模拟实验/code/simulation.R")
+  source_paths <- c("sim_mi_vs_single.R", "04_simulations/code/data_generation.R", "04_simulations/code/imputation.R",
+                    "04_simulations/code/inference.R", "04_simulations/code/config.R", "04_simulations/code/simulation.R")
   hashes <- tools::md5sum(file.path(project_dir, source_paths))
   names(hashes) <- source_paths
   metadata <- list(
