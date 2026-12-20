@@ -1,4 +1,4 @@
-name: R lessons
+name: R and Python lessons
 
 on:
   push:
@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  lessons:
-    name: Six lessons and simulation
+  r:
+    name: R · Six lessons and simulation
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -57,3 +57,56 @@ jobs:
         run: |
           Rscript --vanilla sim_mi_vs_single.R --reps=150 --cores=2 --output=04_simulations/results/run_150
           Rscript --vanilla 04_simulations/check_results.R 04_simulations/results/run_150
+
+  python:
+    name: Python · Six lessons and cross-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: python/requirements.txt
+
+      - name: Install numerical libraries
+        run: python -m pip install -r python/requirements.txt
+
+      - name: 00 · Prediction and inference targets
+        run: python python/00_targets.py
+
+      - name: 01 · Missingness mechanisms
+        run: python python/01_mechanisms.py
+
+      - name: 02 · Holdout prediction
+        run: python python/02_holdout.py
+
+      - name: 03 · Rubin pooling
+        run: python python/03_pooling.py
+
+      - name: 04 · Check the published R simulation
+        run: python python/04_check_results.py
+
+      - name: 05 · Verify paired coverage differences
+        run: python python/05_check_claim.py
+
+      - name: Test observed values, Rubin pooling and theory against references
+        run: python python/test_models.py
+
+      - name: Generate and verify 3,150 method records
+        run: |
+          python python/sim_mi_vs_single.py --reps 150 --output 04_simulations/results/python_150
+          python python/04_check_results.py 04_simulations/results/python_150
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+
+      - name: Independently check the Python output with base R
+        run: Rscript --vanilla 04_simulations/check_results.R 04_simulations/results/python_150

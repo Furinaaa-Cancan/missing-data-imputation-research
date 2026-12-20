@@ -1,26 +1,38 @@
 # 04 · 模拟实验：让真值可见，再检查方法
 
-[课程首页](../README.md) · [上一课](../03_inference/README.md) · [下一课](../05_references/README.md) · [查看完整代码](check_results.R)
+[课程首页](../README.md) · [上一课](../03_inference/README.md) · [下一课](../05_references/README.md) · [R 代码](check_results.R) · [Python 代码](../python/04_check_results.py)
 
 ## 动手做 · 从置信区间重建覆盖率
 
-在仓库根目录运行
+在仓库根目录任选一条命令。首次使用 Python 时，先按[首页说明](../README.md)安装依赖。
 
 ```sh
-Rscript 04_simulations/check_results.R
+Rscript --vanilla 04_simulations/check_results.R
+python python/04_check_results.py
 ```
 
 先不运行大规模模拟。脚本从[逐次记录](results/example_150/replications.csv)找出同一场景、同一方法的 150 行，判断 `lo <= 0.5 & hi >= 0.5`。这些逻辑值的平均数就是区间覆盖率。随后核对 21 组的系数、偏倚、标准误、覆盖率及模拟误差等字段。
 
 在 `MAR_Y` 中，`single` 的 `se_ratio` 约为 **0.657**，`mi` 约为 **1.007**。这个比值的分子是平均报告标准误，分母是系数在重复抽样中的经验标准差。比值接近 1 仍需结合偏倚和覆盖率判断。
 
-**练习**　把脚本最后一行筛选的 `MAR_Y` 换成 `MAR_A`，比较 `mi` 和 `mi_aux`。哪一个模型使用了决定缺失概率的变量？
+**练习**　把脚本末尾筛选的 `MAR_Y` 换成 `MAR_A`，比较 `mi` 和 `mi_aux`。哪一个模型使用了决定缺失概率的变量？
 
 ---
 
 模拟的优势是知道生成真值。这里每次先生成完整数据，再按指定机制遮蔽 `X`，随后让不同方法分析同一份数据，检查对 `beta_x=0.5` 的推断。重复整个过程，才能区分一次抽样的偶然结果与方法的长期表现。
 
-## 参数与运行入口
+## 用 Python 生成一份新样例
+
+[模拟入口](../python/sim_mi_vs_single.py)默认每场景 150 次重复。与 R 一样，七种方法在每次重复中共享样本。仅 `x` 有缺失，其余预测变量完整，因此 Python 直接生成 20 套正态回归插补。可选的 PMM 与多变量链式插补不在此示例中。
+
+```sh
+python python/sim_mi_vs_single.py --reps 150 --output 04_simulations/results/python_150
+python python/04_check_results.py 04_simulations/results/python_150
+```
+
+也可把相同的输出目录交给 `Rscript --vanilla 04_simulations/check_results.R` 检查。核对的是逐次记录与汇总表的关系。不同随机数流产生的 CSV 无需逐行相同。
+
+## R 参数与运行入口
 
 [配置文件](code/config.R) 集中管理实验参数；默认每次 500 个样本、20 套插补、每个场景 2000 次重复，插补方法为 `norm`。[模拟运行模块](code/simulation.R) 组织各场景与结果汇总，根目录的[入口脚本](../sim_mi_vs_single.R) 保持原名称。
 

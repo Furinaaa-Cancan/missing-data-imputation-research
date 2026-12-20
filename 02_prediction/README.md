@@ -1,24 +1,25 @@
 # 02 · 机器学习预测：何时需要显式插补？
 
-[课程首页](../README.md) · [上一课](../01_foundations/README.md) · [下一课](../03_inference/README.md) · [查看完整代码](holdout.R)
+[课程首页](../README.md) · [上一课](../01_foundations/README.md) · [下一课](../03_inference/README.md) · [R 代码](holdout.R) · [Python 代码](../python/02_holdout.py)
 
 ## 动手做 · 把插补规则带到测试集
 
-在仓库根目录运行
+在仓库根目录任选一条命令。首次使用 Python 时，先按[首页说明](../README.md)安装依赖。
 
 ```sh
-Rscript 02_prediction/holdout.R
+Rscript --vanilla 02_prediction/holdout.R
+python python/02_holdout.py
 ```
 
 本练习使用独立的教学场景，让缺失概率依赖已观测的 `z`。前 700 行训练，后 300 行测试。先从训练集计算一个中位数，再把它用于两边。测试集标签直到打分时才读取，辅助变量 `a` 未参与预测。
 
-| 输入 | 测试集 RMSE |
-| --- | ---: |
-| 只用 `z` | 1.0823 |
-| 加入中位数补齐的 `x` | 1.0373 |
-| 再加入缺失指示变量 | 1.0381 |
+| 输入 | R 测试集 RMSE | Python 测试集 RMSE |
+| --- | ---: | ---: |
+| 只用 `z` | 1.0823 | 1.1665 |
+| 加入中位数补齐的 `x` | 1.0373 | 1.1128 |
+| 再加入缺失指示变量 | 1.0381 | 1.1125 |
 
-在这次划分下，加入补齐的特征降低了误差。后两行只差 0.0008，单次划分不足以决定是否保留缺失指示变量。本例使用基础 R 的线性回归，不涉及 TabPFN。
+每一列内的三个模型使用相同的划分，两列使用不同的模拟样本。两个例子中加入补齐的特征都降低了误差。再加指示变量时，R 的误差略升，Python 的误差略降。单次划分不足以决定是否保留缺失指示变量。这里仅使用线性回归，没有运行 TabPFN。
 
 **练习**　将训练集的 `median` 换成 `mean`，保持种子、划分和其他步骤不变，再比较三行结果。可对照 [scikit-learn 的数据泄漏说明](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage)理解为什么预处理也要在训练集内拟合。
 

@@ -1,14 +1,17 @@
 # 05 · 文献资料与证据边界
 
-[课程首页](../README.md) · [上一课](../04_simulations/README.md) · [查看完整代码](check_claim.R)
+[课程首页](../README.md) · [上一课](../04_simulations/README.md) · [R 代码](check_claim.R) · [Python 代码](../python/05_check_claim.py)
 
 ## 动手做 · 复核一句结论
 
-在仓库根目录运行
+在仓库根目录任选一条命令。首次使用 Python 时，先按[首页说明](../README.md)安装依赖。
 
 ```sh
-Rscript 05_references/check_claim.R
+Rscript --vanilla 05_references/check_claim.R
+python python/05_check_claim.py
 ```
+
+两份脚本都读取同一份已发布的 CSV。R 用 `merge` 配对，Python 用 `pivot` 把同一次重复的不同方法排在同一行。
 
 待核对的句子是“在这份 `MAR_Y` 样例中，多重插补的区间覆盖率比单次插补高 16 个百分点”。先按 `scenario` 和 `replicate` 配对，再把每次的两个命中指示值相减。这样保留了两种方法在同一份数据上的相关性。
 
@@ -20,7 +23,7 @@ Rscript 05_references/check_claim.R
 
 MCSE 来自配对差值的样本标准差除以重复次数的平方根，再换算为百分点。它描述有限次模拟造成的随机波动。这些数值只对应[本仓库的生成过程](../04_simulations/code/data_generation.R)，不能代替文献中的其他实验。
 
-**练习**　把脚本中的 `hit("single")` 改为 `hit("cca")`，同步更新输出标签。检查方向是否在三个场景都一致，并找出下面哪篇论文讨论完整病例分析。
+**练习**　在 R 中把 `hit("single")` 改为 `hit("cca")`，或在 Python 中把 `group["single"]` 和 `group.single` 改为对应的 `cca` 列，同步更新输出标签。检查方向是否在三个场景都一致，并找出下面哪篇论文讨论完整病例分析。
 
 ---
 

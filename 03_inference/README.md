@@ -1,13 +1,14 @@
 # 03 · 统计学推断：什么时候使用插补？
 
-[课程首页](../README.md) · [上一课](../02_prediction/README.md) · [下一课](../04_simulations/README.md) · [查看完整代码](pooling.R)
+[课程首页](../README.md) · [上一课](../02_prediction/README.md) · [下一课](../04_simulations/README.md) · [R 代码](pooling.R) · [Python 代码](../python/03_pooling.py)
 
 ## 动手做 · 手算一次 Rubin 合并
 
-在仓库根目录运行
+在仓库根目录任选一条命令。首次使用 Python 时，先按[首页说明](../README.md)安装依赖。
 
 ```sh
-Rscript 03_inference/pooling.R
+Rscript --vanilla 03_inference/pooling.R
+python python/03_pooling.py
 ```
 
 先看[插补模型](../04_simulations/code/imputation.R)怎样生成 20 套完整数据，再分别拟合 `y ~ x + z`。记每套数据中的系数为 `q`、对应的估计方差为 `u`。逐套分析后，按 [mice::pool 的规则](https://amices.org/mice/reference/pool.html)合并。
@@ -18,9 +19,22 @@ between_var <- var(q)
 total_se <- sqrt(within_var + (1 + 1 / length(q)) * between_var)
 ```
 
-在这次模拟中，组内方差为 **0.002970**，组间方差为 **0.002683**，合并标准误为 **0.076076**。脚本用未舍入的数值与 `mice::pool()` 逐项核对系数和标准误。这里展示一次抽样，和第 04 课跨 150 次重复的平均数含义不同。
+Python 中的 `q` 和 `u` 是 NumPy 数组。计算组间**样本**方差要用 `ddof=1`。
 
-**练习**　算出 `sqrt(within_var)`，和 `total_se` 比较。忽略组间方差后，哪个量变小了？再读 [Rubin 合并](rubin_pooling.md)。
+```python
+within = u.mean()
+between = q.var(ddof=1)
+total_se = np.sqrt(within + (1 + 1 / len(q)) * between)
+```
+
+| 示例 | 组内方差 | 组间方差 | 合并标准误 |
+| --- | ---: | ---: | ---: |
+| R | 0.002970 | 0.002683 | 0.076076 |
+| Python | 0.002789 | 0.002297 | 0.072113 |
+
+R 脚本用未舍入的数值与 `mice::pool()` 核对系数和标准误。Python 的[模型实现](../python/models.py)只处理 `x` 一列缺失，直接抽取正态回归的参数和残差。两边的模拟样本不同。[数值测试](../python/test_models.py)另用一组固定系数和方差与 R 的 `mice::pool.scalar()` 参照值比较。这里展示一次抽样，和第 04 课跨 150 次重复的平均数含义不同。
+
+**练习**　算出 R 的 `sqrt(within_var)` 或 Python 的 `np.sqrt(within)`，和 `total_se` 比较。忽略组间方差后，哪个量变小了？再读 [Rubin 合并](rubin_pooling.md)。
 
 ---
 

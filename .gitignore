@@ -8,3 +8,8 @@
 .Rproj.user/
 04_simulations/results/*/
 !04_simulations/results/example_150/
+
+# Python lesson environments
+.venv/
+__pycache__/
+*.py[cod]
